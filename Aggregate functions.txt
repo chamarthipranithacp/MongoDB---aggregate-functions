@@ -1,0 +1,905 @@
+use Practice
+switched to db Practice
+db.students.insertMany([
+{
+student_id:1,
+name:"Saran",
+department:"CSE",
+city:"Bangalore",
+cgpa:8.5,
+age:21,
+gender:"Male"
+},
+{
+student_id:2,
+name:"Priya",
+department:"ECE",
+city:"Hyderabad",
+cgpa:9.0,
+age:22,
+gender:"Female"
+},
+{
+student_id:3,
+name:"Rahul",
+department:"CSE",
+city:"Chennai",
+cgpa:7.8,
+age:21,
+gender:"Male"
+},
+{
+student_id:4,
+name:"Deepa",
+department:"EEE",
+city:"Bangalore",
+cgpa:8.9,
+age:22,
+gender:"Female"
+},
+{
+student_id:5,
+name:"Anjali",
+department:"ECE",
+city:"Pune",
+cgpa:8.2,
+age:20,
+gender:"Female"
+},
+{
+student_id:6,
+name:"Kumar",
+department:"Mechanical",
+city:"Hyderabad",
+cgpa:7.5,
+age:23,
+gender:"Male"
+},
+{
+student_id:7,
+name:"Sneha",
+department:"CSE",
+city:"Bangalore",
+cgpa:9.1,
+age:21,
+gender:"Female"
+},
+{
+student_id:8,
+name:"Varun",
+department:"Civil",
+city:"Chennai",
+cgpa:8.0,
+age:22,
+gender:"Male"
+},
+{
+student_id:9,
+name:"Charan",
+department:"Mechanical",
+city:"Pune",
+cgpa:7.2,
+age:23,
+gender:"Male"
+},
+{
+student_id:10,
+name:"Harsha",
+department:"CSE",
+city:"Hyderabad",
+cgpa:8.7,
+age:21,
+gender:"Male"
+}
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a340e6237b400f01aa05921'),
+    '1': ObjectId('6a340e6237b400f01aa05922'),
+    '2': ObjectId('6a340e6237b400f01aa05923'),
+    '3': ObjectId('6a340e6237b400f01aa05924'),
+    '4': ObjectId('6a340e6237b400f01aa05925'),
+    '5': ObjectId('6a340e6237b400f01aa05926'),
+    '6': ObjectId('6a340e6237b400f01aa05927'),
+    '7': ObjectId('6a340e6237b400f01aa05928'),
+    '8': ObjectId('6a340e6237b400f01aa05929'),
+    '9': ObjectId('6a340e6237b400f01aa0592a')
+  }
+}
+db.students.countDocuments({})
+10
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        count:{$sum:1}
+    }
+}
+])
+{
+  _id: 'ECE',
+  count: 2
+}
+{
+  _id: 'EEE',
+  count: 1
+}
+{
+  _id: 'Civil',
+  count: 1
+}
+{
+  _id: 'CSE',
+  count: 4
+}
+{
+  _id: 'Mechanical',
+  count: 2
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        count:{$sum:1}
+    }
+}
+])
+{
+  _id: 'Bangalore',
+  count: 3
+}
+{
+  _id: 'Hyderabad',
+  count: 3
+}
+{
+  _id: 'Chennai',
+  count: 2
+}
+{
+  _id: 'Pune',
+  count: 2
+}
+db.students.countDocuments({gender:"Male"})
+6
+db.students.countDocuments({gender:"Female"})
+4
+db.students.aggregate([
+{
+    $group:{
+        _id:null,
+        avgCGPA:{$avg:"$cgpa"}
+    }
+}
+])
+{
+  _id: null,
+  avgCGPA: 8.290000000000001
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        avgCGPA:{$avg:"$cgpa"}
+    }
+}
+])
+{
+  _id: 'CSE',
+  avgCGPA: 8.524999999999999
+}
+{
+  _id: 'Mechanical',
+  avgCGPA: 7.35
+}
+{
+  _id: 'EEE',
+  avgCGPA: 8.9
+}
+{
+  _id: 'ECE',
+  avgCGPA: 8.6
+}
+{
+  _id: 'Civil',
+  avgCGPA: 8
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        avgAge:{$avg:"$age"}
+    }
+}
+])
+{
+  _id: 'ECE',
+  avgAge: 21
+}
+{
+  _id: 'EEE',
+  avgAge: 22
+}
+{
+  _id: 'Mechanical',
+  avgAge: 23
+}
+{
+  _id: 'CSE',
+  avgAge: 21
+}
+{
+  _id: 'Civil',
+  avgAge: 22
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        avgCGPA:{$avg:"$cgpa"}
+    }
+}
+])
+{
+  _id: 'Hyderabad',
+  avgCGPA: 8.4
+}
+{
+  _id: 'Chennai',
+  avgCGPA: 7.9
+}
+{
+  _id: 'Pune',
+  avgCGPA: 7.699999999999999
+}
+{
+  _id: 'Bangalore',
+  avgCGPA: 8.833333333333334
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:null,
+        avgAge:{$avg:"$age"}
+    }
+}
+])
+{
+  _id: null,
+  avgAge: 21.6
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:null,
+        totalCGPA:{$sum:"$cgpa"}
+    }
+}
+])
+{
+  _id: null,
+  totalCGPA: 82.9
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:null,
+        totalAge:{$sum:"$age"}
+    }
+}
+])
+{
+  _id: null,
+  totalAge: 216
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        totalCGPA:{$sum:"$cgpa"}
+    }
+}
+])
+{
+  _id: 'Mechanical',
+  totalCGPA: 14.7
+}
+{
+  _id: 'EEE',
+  totalCGPA: 8.9
+}
+{
+  _id: 'CSE',
+  totalCGPA: 34.099999999999994
+}
+{
+  _id: 'Civil',
+  totalCGPA: 8
+}
+{
+  _id: 'ECE',
+  totalCGPA: 17.2
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        totalAge:{$sum:"$age"}
+    }
+}
+])
+{
+  _id: 'Hyderabad',
+  totalAge: 66
+}
+{
+  _id: 'Chennai',
+  totalAge: 43
+}
+{
+  _id: 'Pune',
+  totalAge: 43
+}
+{
+  _id: 'Bangalore',
+  totalAge: 64
+}
+db.students.aggregate([
+{
+    $match:{department:"CSE"}
+},
+{
+    $group:{
+        _id:null,
+        totalCGPA:{$sum:"$cgpa"}
+    }
+}
+])
+{
+  _id: null,
+  totalCGPA: 34.099999999999994
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:null,
+        maxCGPA:{$max:"$cgpa"}
+    }
+}
+])
+{
+  _id: null,
+  maxCGPA: 9.1
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:null,
+        maxAge:{$max:"$age"}
+    }
+}
+])
+{
+  _id: null,
+  maxAge: 23
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        maxCGPA:{$max:"$cgpa"}
+    }
+}
+])
+{
+  _id: 'CSE',
+  maxCGPA: 9.1
+}
+{
+  _id: 'Civil',
+  maxCGPA: 8
+}
+{
+  _id: 'ECE',
+  maxCGPA: 9
+}
+{
+  _id: 'EEE',
+  maxCGPA: 8.9
+}
+{
+  _id: 'Mechanical',
+  maxCGPA: 7.5
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        maxAge:{$max:"$age"}
+    }
+}
+])
+{
+  _id: 'Bangalore',
+  maxAge: 22
+}
+{
+  _id: 'Hyderabad',
+  maxAge: 23
+}
+{
+  _id: 'Chennai',
+  maxAge: 22
+}
+{
+  _id: 'Pune',
+  maxAge: 23
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        avgCGPA:{$avg:"$cgpa"}
+    }
+},
+{
+    $sort:{avgCGPA:-1}
+},
+{
+    $limit:1
+}
+])
+{
+  _id: 'EEE',
+  avgCGPA: 8.9
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:null,
+        minCGPA:{$min:"$cgpa"}
+    }
+}
+])
+{
+  _id: null,
+  minCGPA: 7.2
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:null,
+        minAge:{$min:"$age"}
+    }
+}
+])
+{
+  _id: null,
+  minAge: 20
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        minCGPA:{$min:"$cgpa"}
+    }
+}
+])
+{
+  _id: 'Civil',
+  minCGPA: 8
+}
+{
+  _id: 'ECE',
+  minCGPA: 8.2
+}
+{
+  _id: 'Mechanical',
+  minCGPA: 7.2
+}
+{
+  _id: 'EEE',
+  minCGPA: 8.9
+}
+{
+  _id: 'CSE',
+  minCGPA: 7.8
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        minAge:{$min:"$age"}
+    }
+}
+])
+{
+  _id: 'Hyderabad',
+  minAge: 21
+}
+{
+  _id: 'Bangalore',
+  minAge: 21
+}
+{
+  _id: 'Chennai',
+  minAge: 21
+}
+{
+  _id: 'Pune',
+  minAge: 20
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        avgCGPA:{$avg:"$cgpa"}
+    }
+},
+{
+    $sort:{avgCGPA:1}
+},
+{
+    $limit:1
+}
+])
+{
+  _id: 'Pune',
+  avgCGPA: 7.699999999999999
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        avgCGPA:{$avg:"$cgpa"}
+    }
+},
+{
+    $sort:{avgCGPA:1}
+},
+{
+    $limit:1
+}
+])
+{
+  _id: 'Pune',
+  avgCGPA: 7.699999999999999
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        count:{$sum:1}
+    }
+}
+])
+{
+  _id: 'CSE',
+  count: 4
+}
+{
+  _id: 'Mechanical',
+  count: 2
+}
+{
+  _id: 'EEE',
+  count: 1
+}
+{
+  _id: 'ECE',
+  count: 2
+}
+{
+  _id: 'Civil',
+  count: 1
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        count:{$sum:1}
+    }
+}
+])
+{
+  _id: 'Hyderabad',
+  count: 3
+}
+{
+  _id: 'Bangalore',
+  count: 3
+}
+{
+  _id: 'Chennai',
+  count: 2
+}
+{
+  _id: 'Pune',
+  count: 2
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$gender",
+        count:{$sum:1}
+    }
+}
+])
+{
+  _id: 'Male',
+  count: 6
+}
+{
+  _id: 'Female',
+  count: 4
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        avgCGPA:{$avg:"$cgpa"}
+    }
+}
+])
+{
+  _id: 'ECE',
+  avgCGPA: 8.6
+}
+{
+  _id: 'EEE',
+  avgCGPA: 8.9
+}
+{
+  _id: 'Mechanical',
+  avgCGPA: 7.35
+}
+{
+  _id: 'CSE',
+  avgCGPA: 8.524999999999999
+}
+{
+  _id: 'Civil',
+  avgCGPA: 8
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        avgAge:{$avg:"$age"}
+    }
+}
+])
+{
+  _id: 'Bangalore',
+  avgAge: 21.333333333333332
+}
+{
+  _id: 'Hyderabad',
+  avgAge: 22
+}
+{
+  _id: 'Chennai',
+  avgAge: 21.5
+}
+{
+  _id: 'Pune',
+  avgAge: 21.5
+}
+db.students.aggregate([
+{
+    $match:{cgpa:{$gt:8}}
+},
+{
+    $count:"studentsCount"
+}
+])
+{
+  studentsCount: 6
+}
+db.students.aggregate([
+{
+    $match:{department:"CSE"}
+},
+{
+    $group:{
+        _id:null,
+        avgCGPA:{$avg:"$cgpa"}
+    }
+}
+])
+{
+  _id: null,
+  avgCGPA: 8.524999999999999
+}
+db.students.aggregate([
+{
+    $match:{gender:"Female"}
+},
+{
+    $count:"femaleCount"
+}
+])
+{
+  femaleCount: 4
+}
+db.students.aggregate([
+{
+    $match:{gender:"Male"}
+},
+{
+    $group:{
+        _id:null,
+        maxCGPA:{$max:"$cgpa"}
+    }
+}
+])
+{
+  _id: null,
+  maxCGPA: 8.7
+}
+db.students.aggregate([
+{
+    $match:{gender:"Female"}
+},
+{
+    $group:{
+        _id:null,
+        minCGPA:{$min:"$cgpa"}
+    }
+}
+])
+{
+  _id: null,
+  minCGPA: 8.2
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        avgCGPA:{$avg:"$cgpa"}
+    }
+},
+{
+    $sort:{avgCGPA:-1}
+}
+])
+{
+  _id: 'EEE',
+  avgCGPA: 8.9
+}
+{
+  _id: 'ECE',
+  avgCGPA: 8.6
+}
+{
+  _id: 'CSE',
+  avgCGPA: 8.524999999999999
+}
+{
+  _id: 'Civil',
+  avgCGPA: 8
+}
+{
+  _id: 'Mechanical',
+  avgCGPA: 7.35
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        studentCount:{$sum:1}
+    }
+},
+{
+    $sort:{studentCount:-1}
+}
+])
+{
+  _id: 'Bangalore',
+  studentCount: 3
+}
+{
+  _id: 'Hyderabad',
+  studentCount: 3
+}
+{
+  _id: 'Chennai',
+  studentCount: 2
+}
+{
+  _id: 'Pune',
+  studentCount: 2
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        maxCGPA:{$max:"$cgpa"}
+    }
+},
+{
+    $sort:{maxCGPA:-1}
+}
+])
+{
+  _id: 'CSE',
+  maxCGPA: 9.1
+}
+{
+  _id: 'ECE',
+  maxCGPA: 9
+}
+{
+  _id: 'EEE',
+  maxCGPA: 8.9
+}
+{
+  _id: 'Civil',
+  maxCGPA: 8
+}
+{
+  _id: 'Mechanical',
+  maxCGPA: 7.5
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$city",
+        avgAge:{$avg:"$age"}
+    }
+},
+{
+    $sort:{avgAge:-1}
+}
+])
+{
+  _id: 'Hyderabad',
+  avgAge: 22
+}
+{
+  _id: 'Chennai',
+  avgAge: 21.5
+}
+{
+  _id: 'Pune',
+  avgAge: 21.5
+}
+{
+  _id: 'Bangalore',
+  avgAge: 21.333333333333332
+}
+db.students.aggregate([
+{
+    $group:{
+        _id:"$department",
+        studentCount:{$sum:1}
+    }
+},
+{
+    $sort:{studentCount:-1}
+}
+])
+{
+  _id: 'CSE',
+  studentCount: 4
+}
+{
+  _id: 'ECE',
+  studentCount: 2
+}
+{
+  _id: 'Mechanical',
+  studentCount: 2
+}
+{
+  _id: 'EEE',
+  studentCount: 1
+}
+{
+  _id: 'Civil',
+  studentCount: 1
+}
+Atlas atlas-4swxs5-shard-0 [primary] Practice
+
+
